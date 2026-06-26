@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mama Nancy — Home Furniture & Decor, Kigali</title>
+<style>
+  :root{
+    --walnut:#3A2A1F;
+    --walnut-deep:#241914;
+    --oak:#C89968;
+    --oak-light:#E3C49C;
+    --linen:#EFE8DC;
+    --linen-deep:#E4DBC9;
+    --charcoal:#2B2520;
+    --clay:#C1602E;
+    --clay-deep:#A14F23;
+    --green:#4C6B4F;
+    --white:#FFFCF8;
+    --radius:2px;
+    --shadow: 0 12px 28px -10px rgba(36,25,20,0.35);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--charcoal);
+    font-family:'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @font-face{
+    font-family:'Display';
+    src:local('Georgia');
+  }
+  .display, h1, h2, h3, .product-name, .logo-word{
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  }
+  .mono, .price, .eyebrow, button, .tag, .qty-btn, nav a{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    letter-spacing:0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  button{ cursor:pointer; border:none; background:none; font:inherit; color:inherit; }
+
+  /* ===== visually-hidden util ===== */
+  .vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* ===== focus visibility ===== */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--clay);
+    outline-offset:2px;
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:var(--linen);
+    border-bottom:1px solid rgba(43,37,32,0.12);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--walnut);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--oak-light); font-size:15px; font-weight:600;
+    flex-shrink:0;
+  }
+  .logo-word{ font-size:20px; font-weight:600; color:var(--walnut); line-height:1; }
+  .logo-sub{ font-size:10.5px; color:var(--charcoal); opacity:0.6; letter-spacing:0.12em; text-transform:uppercase; margin-top:1px; }
+
+  .nav-pages{ display:flex; gap:6px; align-items:center; }
+  .nav-pages button{
+    font-size:13px; padding:8px 14px; border-radius:999px; color:var(--charcoal); opacity:0.65;
+  }
+  .nav-pages button.active{
+    background:var(--walnut); color:var(--white); opacity:1;
+  }
+
+  .topbar-actions{ display:flex; align-items:center; gap:14px; }
+  .icon-btn{
+    position:relative; width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(43,37,32,0.06);
+  }
+  .icon-btn:hover{ background:rgba(43,37,32,0.12); }
+  .cart-count{
+    position:absolute; top:-4px; right:-4px;
+    background:var(--clay); color:white; font-size:10.5px; font-weight:700;
+    width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media (max-width:760px){
+    .nav-pages{ display:none; }
+  }
+
+  /* ============ PAGE WRAP ============ */
+  .page{ display:none; }
+  .page.active{ display:block; }
+  .container{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    padding:64px 24px 56px;
+    overflow:hidden;
+  }
+  .hero-grain{
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(100deg, transparent 0 38px, rgba(58,42,31,0.035) 38px 40px),
+      linear-gradient(160deg, var(--linen) 0%, var(--linen-deep) 100%);
+    z-index:-1;
+  }
+  .hero-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center; }
+  .eyebrow{
+    font-size:11.5px; text-transform:uppercase; letter-spacing:0.16em;
+    color:var(--clay-deep); font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--clay-deep); display:inline-block; }
+  .hero h1{
+    font-size:46px; line-height:1.06; color:var(--walnut); margin:0 0 18px; font-weight:500;
+    max-width:520px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--clay); }
+  .hero p{ font-size:16px; line-height:1.65; color:var(--charcoal); opacity:0.8; max-width:440px; margin:0 0 28px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 26px; border-radius:999px; font-size:14px; font-weight:600;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{ background:var(--clay); color:white; box-shadow:0 8px 20px -8px rgba(193,96,46,0.55); }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -8px rgba(193,96,46,0.6); }
+  .btn-ghost{ background:transparent; color:var(--walnut); border:1px solid rgba(58,42,31,0.3); }
+  .btn-ghost:hover{ background:rgba(58,42,31,0.06); }
+
+  .hero-visual{
+    position:relative; aspect-ratio:1/1; border-radius:6px;
+    background:linear-gradient(155deg, var(--oak) 0%, var(--walnut) 130%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .hero-visual svg{ width:72%; height:72%; }
+  .hero-stats{
+    position:absolute; bottom:18px; left:18px; right:18px;
+    background:rgba(255,252,248,0.92); backdrop-filter:blur(6px);
+    border-radius:4px; padding:14px 18px; display:flex; justify-content:space-between; gap:8px;
+  }
+  .hero-stat{ text-align:left; }
+  .hero-stat b{ display:block; font-size:18px; color:var(--walnut); font-family:'Iowan Old Style',Georgia,serif; }
+  .hero-stat span{ font-size:10.5px; opacity:0.65; text-transform:uppercase; letter-spacing:0.06em; }
+
+  @media (max-width:880px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero h1{ font-size:34px; }
+    .hero-visual{ order:-1; aspect-ratio:16/10; }
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section{ padding:8px 24px 64px; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-bottom:28px; flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:28px; color:var(--walnut); margin:0; font-weight:500; }
+  .section-head p{ font-size:14px; opacity:0.65; margin:6px 0 0; max-width:420px; }
+
+  /* ============ CATEGORY PILLS ============ */
+  .pills{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:28px; }
+  .pill{
+    padding:9px 18px; border-radius:999px; font-size:13px; font-weight:600;
+    background:var(--white); border:1px solid rgba(58,42,31,0.15); white-space:nowrap; flex-shrink:0;
+    color:var(--charcoal); opacity:0.7;
+  }
+  .pill.active{ background:var(--walnut); color:var(--white); opacity:1; border-color:var(--walnut); }
+
+  .search-row{ display:flex; gap:10px; margin-bottom:22px; }
+  .search-input{
+    flex:1; padding:12px 16px; border-radius:999px; border:1px solid rgba(58,42,31,0.18);
+    background:var(--white); font-size:14px; color:var(--charcoal);
+  }
+  .search-input::placeholder{ color:rgba(43,37,32,0.45); }
+
+  /* ============ GRID ============ */
+  .grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;
+  }
+  @media (max-width:980px){ .grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:700px){ .grid{ grid-template-columns:repeat(2,1fr); gap:14px; } }
+
+  .card{
+    background:var(--white); border-radius:4px; overflow:hidden; cursor:pointer;
+    box-shadow:0 1px 0 rgba(58,42,31,0.04);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .card-img{
+    aspect-ratio:1/1; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-img svg{ width:62%; height:62%; transition:transform 0.3s ease; }
+  .card:hover .card-img svg{ transform:scale(1.06); }
+  .stock-tag{
+    position:absolute; top:10px; left:10px;
+    font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+    background:rgba(255,252,248,0.92); padding:4px 9px; border-radius:999px; color:var(--green);
+  }
+  .stock-tag.low{ color:var(--clay-deep); }
+  .card-body{ padding:14px 16px 18px; }
+  .product-name{ font-size:16px; font-weight:600; color:var(--walnut); margin:0 0 4px; line-height:1.25; }
+  .product-meta{ font-size:12px; opacity:0.55; margin:0 0 10px; }
+  .card-foot{ display:flex; justify-content:space-between; align-items:center; }
+  .price{ font-size:15px; font-weight:700; color:var(--charcoal); }
+  .price small{ font-size:11px; font-weight:500; opacity:0.5; }
+  .add-btn{
+    width:32px; height:32px; border-radius:50%; background:var(--linen-deep);
+    display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--walnut);
+    transition:background 0.15s;
+  }
+  .add-btn:hover{ background:var(--clay); color:white; }
+
+  /* ============ PRODUCT DETAIL (overlay) ============ */
+  .overlay{
+    position:fixed; inset:0; z-index:80; background:rgba(36,25,20,0.55);
+    display:none; align-items:flex-end; justify-content:center;
+  }
+  .overlay.open{ display:flex; }
+  .sheet{
+    background:var(--linen); width:100%; max-width:1040px; max-height:94vh;
+    border-radius:14px 14px 0 0; overflow-y:auto; position:relative;
+    animation:slideUp 0.28s ease;
+  }
+  @keyframes slideUp{ from{ transform:translateY(40px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+  .sheet-close{
+    position:sticky; top:14px; margin-left:auto; margin-right:14px; float:right;
+    width:36px; height:36px; border-radius:50%; background:rgba(255,252,248,0.92);
+    display:flex; align-items:center; justify-content:center; font-size:18px; z-index:5;
+  }
+  .pd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; clear:both; }
+  @media (max-width:760px){ .pd-grid{ grid-template-columns:1fr; } }
+
+  /* --- zoom viewer --- */
+  .zoom-wrap{
+    position:relative; background:linear-gradient(155deg, var(--oak-light), var(--linen-deep));
+    aspect-ratio:1/1; overflow:hidden; cursor:zoom-in; touch-action:none;
+  }
+  .zoom-wrap.zoomed{ cursor:zoom-out; }
+  .zoom-stage{
+    width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    transform-origin:center center; transition:transform 0.06s linear;
+  }
+  .zoom-stage svg{ width:58%; height:58%; }
+  .zoom-hint{
+    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+    background:rgba(36,25,20,0.78); color:white; font-size:11.5px; padding:7px 14px;
+    border-radius:999px; pointer-events:none; transition:opacity 0.2s;
+    display:flex; align-items:center; gap:6px;
+  }
+  .zoom-pct{
+    position:absolute; top:14px; right:14px; background:rgba(36,25,20,0.78); color:white;
+    font-size:11px; padding:5px 10px; border-radius:999px; font-weight:600;
+  }
+  .thumb-row{ display:flex; gap:8px; padding:14px 20px; }
+  .thumb{
+    width:54px; height:54px; border-radius:4px; background:var(--linen-deep);
+    display:flex; align-items:center; justify-content:center; border:2px solid transparent;
+    opacity:0.55;
+  }
+  .thumb.active{ border-color:var(--clay); opacity:1; }
+  .thumb svg{ width:60%; height:60%; }
+
+  .pd-info{ padding:20px 28px 28px; }
+  .pd-eyebrow{ font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--green); font-weight:700; margin-bottom:8px; }
+  .pd-eyebrow.low{ color:var(--clay-deep); }
+  .pd-name{ font-size:27px; color:var(--walnut); margin:0 0 8px; font-weight:500; }
+  .pd-price{ font-size:22px; font-weight:700; margin:0 0 18px; }
+  .pd-price small{ font-size:12px; font-weight:500; opacity:0.55; }
+  .pd-desc{ font-size:14.5px; line-height:1.7; opacity:0.78; margin:0 0 22px; }
+  .pd-specs{ display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin:0 0 24px; padding:16px 0; border-top:1px solid rgba(58,42,31,0.12); border-bottom:1px solid rgba(58,42,31,0.12); }
+  .spec-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:2px; }
+  .spec-value{ font-size:13.5px; font-weight:600; }
+
+  .qty-row{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .qty-control{ display:flex; align-items:center; border:1px solid rgba(58,42,31,0.2); border-radius:999px; }
+  .qty-btn{ width:36px; height:36px; font-size:16px; }
+  .qty-val{ width:36px; text-align:center; font-weight:600; font-size:14px; }
+
+  .pd-actions{ display:flex; gap:12px; }
+  .pd-actions .btn{ flex:1; justify-content:center; }
+
+  /* ============ CART DRAWER ============ */
+  .cart-drawer{
+    position:fixed; top:0; right:0; bottom:0; width:380px; max-width:92vw;
+    background:var(--white); z-index:90; transform:translateX(100%);
+    transition:transform 0.3s ease; display:flex; flex-direction:column;
+    box-shadow:-12px 0 30px rgba(0,0,0,0.18);
+  }
+  .cart-drawer.open{ transform:translateX(0); }
+  .cart-head{ display:flex; justify-content:space-between; align-items:center; padding:20px 22px; border-bottom:1px solid rgba(58,42,31,0.1); }
+  .cart-head h3{ margin:0; font-size:19px; color:var(--walnut); }
+  .cart-items{ flex:1; overflow-y:auto; padding:14px 22px; }
+  .cart-row{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid rgba(58,42,31,0.08); }
+  .cart-thumb{ width:58px; height:58px; border-radius:4px; background:var(--linen-deep); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .cart-thumb svg{ width:60%; height:60%; }
+  .cart-row-info{ flex:1; min-width:0; }
+  .cart-row-name{ font-size:13.5px; font-weight:600; color:var(--walnut); margin:0 0 2px; }
+  .cart-row-price{ font-size:12.5px; opacity:0.6; }
+  .cart-row-actions{ display:flex; align-items:center; gap:8px; margin-top:6px; }
+  .cart-remove{ font-size:11.5px; color:var(--clay-deep); text-decoration:underline; opacity:0.8; }
+  .cart-empty{ text-align:center; padding:50px 20px; opacity:0.55; font-size:13.5px; }
+  .cart-foot{ padding:18px 22px 24px; border-top:1px solid rgba(58,42,31,0.1); }
+  .cart-total-row{ display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-bottom:14px; }
+  .scrim{ position:fixed; inset:0; background:rgba(36,25,20,0.5); z-index:85; display:none; }
+  .scrim.open{ display:block; }
+
+  /* ============ CHECKOUT PAGE ============ */
+  .checkout-wrap{ max-width:680px; margin:0 auto; padding:48px 24px 80px; }
+  .checkout-step{ display:flex; gap:12px; align-items:flex-start; margin-bottom:8px; }
+  .step-num{
+    width:26px; height:26px; border-radius:50%; background:var(--walnut); color:var(--oak-light);
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .checkout-card{
+    background:var(--white); border-radius:8px; padding:26px; margin-bottom:22px; box-shadow:0 1px 0 rgba(58,42,31,0.05);
+  }
+  .checkout-summary-row{ display:flex; justify-content:space-between; font-size:13.5px; padding:9px 0; }
+  .checkout-summary-row.total{ font-weight:700; font-size:16px; border-top:1px solid rgba(58,42,31,0.12); margin-top:6px; padding-top:14px; }
+  .pay-options{ display:grid; gap:12px; margin-top:6px; }
+  .pay-opt{
+    border:1.5px solid rgba(58,42,31,0.15); border-radius:8px; padding:16px; display:flex; gap:14px; align-items:flex-start;
+    cursor:pointer; transition:border-color 0.15s, background 0.15s;
+  }
+  .pay-opt:hover{ background:rgba(58,42,31,0.03); }
+  .pay-opt.selected{ border-color:var(--clay); background:rgba(193,96,46,0.05); }
+  .pay-opt-icon{
+    width:42px; height:42px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:18px; font-weight:700; color:white;
+  }
+  .pay-opt-title{ font-size:14.5px; font-weight:700; margin:0 0 3px; }
+  .pay-opt-sub{ font-size:12.5px; opacity:0.65; margin:0; line-height:1.5; }
+  .pay-detail{
+    margin-top:14px; padding-top:14px; border-top:1px dashed rgba(58,42,31,0.18); display:none;
+  }
+  .pay-detail.show{ display:block; }
+  .momo-code{
+    background:var(--linen); border-radius:6px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; margin-top:10px;
+  }
+  .momo-code b{ font-size:17px; letter-spacing:0.04em; color:var(--walnut); }
+  .copy-btn{ font-size:12px; font-weight:700; color:var(--clay-deep); padding:6px 12px; border:1px solid var(--clay-deep); border-radius:999px; }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; opacity:0.75; }
+  .field input, .field textarea, .field select{
+    width:100%; padding:11px 14px; border-radius:6px; border:1px solid rgba(58,42,31,0.2); font-size:14px; background:var(--linen);
+    font-family:inherit;
+  }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+  .delivery-opts{ display:flex; gap:10px; margin-top:6px; }
+  .delivery-opt{
+    flex:1; text-align:center; padding:12px 8px; border:1.5px solid rgba(58,42,31,0.15); border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer;
+  }
+  .delivery-opt.selected{ border-color:var(--green); background:rgba(76,107,79,0.08); }
+  .confirm-banner{
+    background:var(--walnut); color:var(--oak-light); border-radius:8px; padding:22px 26px; text-align:center;
+    display:none;
+  }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner h3{ color:white; margin:0 0 8px; font-size:19px; }
+  .confirm-banner p{ margin:0; font-size:13.5px; opacity:0.85; line-height:1.6; }
+
+  /* ============ ADMIN PAGE ============ */
+  .admin-wrap{ max-width:760px; margin:0 auto; padding:44px 24px 80px; }
+  .admin-head{ margin-bottom:28px; }
+  .admin-head h2{ color:var(--walnut); font-size:26px; margin:0 0 6px; }
+  .admin-head p{ font-size:13.5px; opacity:0.6; margin:0; }
+  .upload-zone{
+    border:2px dashed rgba(58,42,31,0.28); border-radius:10px; padding:36px 24px; text-align:center; margin-bottom:24px;
+    background:var(--white); cursor:pointer; transition:border-color 0.15s, background 0.15s;
+  }
+  .upload-zone:hover{ border-color:var(--clay); background:rgba(193,96,46,0.03); }
+  .upload-zone .icon{ font-size:30px; margin-bottom:8px; }
+  .upload-zone p{ margin:0; font-size:13.5px; opacity:0.6; }
+  .upload-zone .preview-row{ display:flex; gap:10px; justify-content:center; margin-bottom:14px; flex-wrap:wrap; }
+  .preview-thumb{ width:64px; height:64px; border-radius:6px; background:var(--linen-deep); display:flex; align-items:center; justify-content:center; }
+  .preview-thumb svg{ width:60%; height:60%; }
+  #fileInput{ display:none; }
+  .admin-form .field-row3{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .admin-listing{ margin-top:36px; }
+  .admin-listing h3{ font-size:16px; color:var(--walnut); margin-bottom:14px; }
+  .admin-row{
+    display:flex; align-items:center; gap:14px; background:var(--white); border-radius:8px; padding:12px 16px; margin-bottom:10px;
+  }
+  .admin-row-thumb{ width:48px; height:48px; border-radius:6px; background:var(--linen-deep); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .admin-row-thumb svg{ width:60%; height:60%; }
+  .admin-row-info{ flex:1; min-width:0; }
+  .admin-row-info b{ font-size:13.5px; display:block; }
+  .admin-row-info span{ font-size:12px; opacity:0.55; }
+  .admin-row-status{ font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(76,107,79,0.12); color:var(--green); }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--walnut-deep); color:rgba(255,252,248,0.7); padding:40px 24px 28px; text-align:center; }
+  footer .logo-word{ color:var(--oak-light); }
+  footer p{ font-size:12.5px; margin:10px 0 0; opacity:0.55; }
+
+  /* toast */
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--walnut); color:white; padding:13px 22px; border-radius:999px; font-size:13.5px; font-weight:600;
+    z-index:120; opacity:0; pointer-events:none; transition:all 0.25s ease; display:flex; align-items:center; gap:8px;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">U</div>
+      <div>
+        <div class="logo-word">Mama Nancy</div>
+        <div class="logo-sub">Home Furniture & Decor, Kigali</div>
+      </div>
+    </div>
+    <nav class="nav-pages">
+      <button class="page-link active" data-page="shop">Shop</button>
+      <button class="page-link" data-page="admin">Aunt's Upload Panel</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        🛒<span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SHOP PAGE ============ -->
+<main class="page active" id="page-shop">
+
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Kigali, Rwanda</div>
+        <h1>Furniture & decor for every <em>room</em> in your home.</h1>
+        <p>Sofas, rugs, wall art, bed accessories and more — all available in Kigali. Browse the collection and order straight from your phone. Pay by Mobile Money or on delivery.</p>
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn btn-primary">Browse the collection ↓</a>
+          <button class="btn btn-ghost" onclick="callNow()">Call to order</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 200 200" fill="none"><path d="M40 120h120v15a8 8 0 01-8 8H48a8 8 0 01-8-8v-15z" fill="#3A2A1F"/><path d="M48 120V80a8 8 0 018-8h88a8 8 0 018 8v40" fill="#C89968"/><rect x="40" y="72" width="120" height="10" rx="3" fill="#3A2A1F"/><rect x="50" y="143" width="10" height="22" fill="#241914"/><rect x="140" y="143" width="10" height="22" fill="#241914"/></svg>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>100+</b><span>Items in stock</span></div>
+          <div class="hero-stat"><b>5</b><span>Categories</span></div>
+          <div class="hero-stat"><b>Kigali</b><span>Delivery available</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>The collection</h2>
+          <p>Tap any piece to view it up close, check the price, and add it to your order.</p>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search for a sofa, table, bed frame…">
+      </div>
+
+      <div class="pills" id="pillRow"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo-word">Mama Nancy</div>
+    <p id="footerAddr">Kigali - Rwanda · Mon–Sat, 8am–6pm</p>
+  </footer>
+</main>
+
+<!-- ============ CHECKOUT PAGE ============ -->
+<main class="page" id="page-checkout">
+  <div class="checkout-wrap">
+    <h2 style="color:var(--walnut); margin:0 0 4px;">Complete your order</h2>
+    <p style="opacity:0.6; font-size:13.5px; margin:0 0 28px;">Two steps. No account needed.</p>
+
+    <div class="checkout-card">
+      <div class="checkout-step" style="margin-bottom:16px;">
+        <div class="step-num">1</div>
+        <div><strong style="font-size:15px;">Your order</strong></div>
+      </div>
+      <div id="checkoutSummary"></div>
+      <div class="checkout-summary-row total">
+        <span>Total</span>
+        <span id="checkoutTotal">RWF 0</span>
+      </div>
+    </div>
+
+    <div class="checkout-card">
+      <div class="checkout-step" style="margin-bottom:16px;">
+        <div class="step-num">2</div>
+        <div><strong style="font-size:15px;">Your details</strong></div>
+      </div>
+      <div class="field">
+        <label for="custName">Full name</label>
+        <input type="text" id="custName" placeholder="e.g. Aline Uwimana">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="custPhone">Phone number</label>
+          <input type="tel" id="custPhone" placeholder="07XX XXX XXX">
+        </div>
+        <div class="field">
+          <label for="custArea">Neighborhood</label>
+          <input type="text" id="custArea" placeholder="e.g. Kimironko">
+        </div>
+      </div>
+      <div class="field">
+        <label>How would you like to receive it?</label>
+        <div class="delivery-opts">
+          <div class="delivery-opt selected" data-delivery="delivery">🚚 Deliver to me</div>
+          <div class="delivery-opt" data-delivery="pickup">🏬 I'll pick up</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-card">
+      <div class="checkout-step" style="margin-bottom:16px;">
+        <div class="step-num">3</div>
+        <div><strong style="font-size:15px;">How will you pay?</strong></div>
+      </div>
+      <div class="pay-options">
+        <div class="pay-opt" data-pay="momo">
+          <div class="pay-opt-icon" style="background:var(--clay);">M</div>
+          <div>
+            <p class="pay-opt-title">Pay with Mobile Money</p>
+            <p class="pay-opt-sub">Dial the code below and pay instantly. We confirm by SMS.</p>
+            <div class="pay-detail" id="momoDetail">
+              <div class="momo-code">
+                <div>
+                  <div style="font-size:11px; opacity:0.6; margin-bottom:2px;">Dial</div>
+                  <b id="momoCode">*182*8*1*04XXXX#</b>
+                </div>
+                <button class="copy-btn" onclick="event.stopPropagation(); copyCode()">Copy code</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pay-opt" data-pay="call">
+          <div class="pay-opt-icon" style="background:var(--walnut);">📞</div>
+          <div>
+            <p class="pay-opt-title">Call to pay on location</p>
+            <p class="pay-opt-sub">We'll ring you to confirm details, then you pay cash when the piece arrives or when you collect it.</p>
+            <div class="pay-detail" id="callDetail">
+              <a class="btn btn-primary" style="margin-top:4px;" href="tel:+250788000000" onclick="event.stopPropagation()">📞 Call now</a>
+            </div>
+          </div>
+        </div>
+        <div class="pay-opt" data-pay="whatsapp">
+          <div class="pay-opt-icon" style="background:var(--green);">💬</div>
+          <div>
+            <p class="pay-opt-title">Send order on WhatsApp</p>
+            <p class="pay-opt-sub">Send us your order and we'll reply to arrange payment and delivery.</p>
+            <div class="pay-detail" id="waDetail">
+              <a class="btn btn-primary" id="waLink" style="margin-top:4px; background:var(--green);" href="https://wa.me/250788000000" target="_blank" onclick="event.stopPropagation()">💬 Message on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; padding:16px; font-size:15px; justify-content:center;" onclick="placeOrder()">Confirm order</button>
+
+    <div class="confirm-banner" id="confirmBanner">
+      <h3>Order received 🎉</h3>
+      <p>Thank you! We've noted your order and will reach out on the phone number you gave to confirm delivery and payment.</p>
+    </div>
+
+    <p style="text-align:center; margin-top:18px;"><a href="#" onclick="goToPage('shop'); return false;" style="font-size:13px; opacity:0.6; text-decoration:underline;">← Back to shop</a></p>
+  </div>
+</main>
+
+<!-- ============ ADMIN PAGE ============ -->
+<main class="page" id="page-admin">
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <h2>Add a new piece</h2>
+      <p>Upload a photo, set a price, done.</p>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+      <div id="uploadEmpty">
+        <div class="icon">📷</div>
+        <p><strong>Tap to add photos</strong><br>You can add a few angles of the same piece</p>
+      </div>
+      <div class="preview-row" id="previewRow"></div>
+      <input type="file" id="fileInput" accept="image/*" multiple>
+    </div>
+
+    <div class="admin-form">
+      <div class="field">
+        <label for="prodName">Product name</label>
+        <input type="text" id="prodName" placeholder="e.g. Imanzi Coffee Table">
+      </div>
+      <div class="field-row3" style="margin-bottom:14px;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="prodPrice">Price (RWF)</label>
+          <input type="number" id="prodPrice" placeholder="180000">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="prodCategory">Category</label>
+          <select id="prodCategory">
+            <option>Sofas & Chairs</option>
+            <option>Rugs</option>
+            <option>Wall Art</option>
+            <option>Tables</option>
+            <option>Bed & Bath</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="prodStock">Stock</label>
+        <select id="prodStock">
+          <option value="good">In stock</option>
+          <option value="low">Only a few left</option>
+          <option value="made">Made to order (custom timeline)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="prodDesc">Short description</label>
+        <textarea id="prodDesc" rows="3" placeholder="Materials, dimensions, what makes it special..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:14px;" onclick="addProduct()">Add to shop</button>
+    </div>
+
+    <div class="admin-listing">
+      <h3>Recently added by you</h3>
+      <div id="adminList"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PRODUCT DETAIL OVERLAY ============ -->
+<div class="overlay" id="productOverlay">
+  <div class="sheet">
+    <button class="sheet-close" onclick="closeProduct()">✕</button>
+    <div class="pd-grid">
+      <div>
+        <div class="zoom-wrap" id="zoomWrap">
+          <div class="zoom-stage" id="zoomStage"></div>
+          <div class="zoom-pct" id="zoomPct" style="display:none;">100%</div>
+          <div class="zoom-hint" id="zoomHint">🔍 Move your mouse to zoom in · tap to lock</div>
+        </div>
+        <div class="thumb-row" id="thumbRow"></div>
+      </div>
+      <div class="pd-info">
+        <div class="pd-eyebrow" id="pdStock">In stock</div>
+        <h3 class="pd-name" id="pdName">—</h3>
+        <div class="pd-price" id="pdPrice">RWF 0</div>
+        <p class="pd-desc" id="pdDesc">—</p>
+        <div class="pd-specs" id="pdSpecs"></div>
+        <div class="qty-row">
+          <span style="font-size:13px; font-weight:600; opacity:0.7;">Quantity</span>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)">–</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-ghost" onclick="closeProduct()">Keep browsing</button>
+          <button class="btn btn-primary" onclick="addToCartFromDetail()">Add to order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your order</h3>
+    <button class="icon-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">RWF 0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; padding:14px;" id="checkoutBtn" onclick="goToCheckout()">Proceed to pay →</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONTACT — update these before going live
+   ============================================================ */
+const PHONE = "0788454426";
+const WHATSAPP = "250795577411";     // payment number, international format
+const MOMO_CODE = "*182*1*1*0795577411#";
+const ADDRESS = "Kigali - Rwanda";
+const MARKUP = 1.20;                 // 20% added to all prices
+
+/* apply contact details */
+document.getElementById('momoCode').textContent = MOMO_CODE;
+document.querySelector('[href^="tel:"]').href = "tel:+" + WHATSAPP;
+document.querySelector('[href^="tel:"]').textContent = "📞 Call " + PHONE + " now";
+document.getElementById('waLink').href = "https://wa.me/" + WHATSAPP;
+document.getElementById('waLink').textContent = "💬 Message " + PHONE + " on WhatsApp";
+document.querySelector('footer p').textContent = ADDRESS + " · Mon–Sat, 8am–6pm";
+
+/* ============================================================
+   DATA
+   ============================================================ */
+function imgTag(src, alt){
+  return `<img src="${src}" alt="${alt}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">`;
+}
+
+let PRODUCTS = [
+  /* ── Sofas & Chairs ── */
+  { id:1, name:"Cream Leather Sofa Set (3+2+1)", category:"Sofas & Chairs", price:850000, stock:"good",
+    img:"images/sofa-cream.jpeg",
+    desc:"Full 3-piece leather sofa set in warm cream. Includes a 3-seater, 2-seater and armchair. Comfortable cushioning, solid frame.",
+    specs:{ "Set includes":"3-seater, 2-seater, armchair", "Color":"Cream / beige", "Material":"Leather upholstery", "Stock":"Available" } },
+  { id:2, name:"Grey Leather Sofa Set (3+2+1)", category:"Sofas & Chairs", price:950000, stock:"good",
+    img:"images/sofa-grey.jpeg",
+    desc:"Elegant 3-piece sofa set in light grey leather. Clean modern lines, high backrest for comfort. Suits any living room.",
+    specs:{ "Set includes":"3-seater, 2-seater, armchair", "Color":"Light grey", "Material":"Leather upholstery", "Stock":"Available" } },
+  { id:3, name:"Orange Leather Sofa Set (3+2+1)", category:"Sofas & Chairs", price:780000, stock:"good",
+    img:"images/sofa-orange.jpeg",
+    desc:"Bold tan-orange leather sofa set. 3-piece full set for the living room, with matching armchair. Makes a statement in any space.",
+    specs:{ "Set includes":"3-seater, 2-seater, armchair", "Color":"Tan orange", "Material":"Leather upholstery", "Stock":"Available" } },
+  { id:4, name:"Camel Accent Chair", category:"Sofas & Chairs", price:220000, stock:"good",
+    img:"images/chair-camel.jpeg",
+    desc:"Rounded modern accent chair in camel leather with slim metal legs. Compact size, perfect for a reading corner or bedroom.",
+    specs:{ "Color":"Camel / beige", "Material":"Leather, metal base", "Style":"Modern accent", "Stock":"Available" } },
+
+  /* ── Tables ── */
+  { id:5, name:"Organic Shape Coffee Table", category:"Tables", price:180000, stock:"good",
+    img:"images/table-coffee.jpeg",
+    desc:"Unique coffee table with an organic curved top in dark wood and a round marble-insert surface. A design statement for the living room.",
+    specs:{ "Top":"Wood + marble insert", "Style":"Modern / organic", "Color":"Dark wood", "Stock":"Available" } },
+  { id:6, name:"Carved Wood Bench / Console", category:"Tables", price:95000, stock:"good",
+    img:"images/table-bench.jpeg",
+    desc:"Solid wood bench or console table with hand-carved decorative legs. Can be used as a dining bench, entryway table, or side table.",
+    specs:{ "Material":"Solid wood", "Style":"Classic carved", "Use":"Bench or console", "Stock":"Available" } },
+
+  /* ── Rugs ── */
+  { id:7, name:"Grey Medallion Rug", category:"Rugs", price:65000, stock:"good",
+    img:"images/rug-grey-medallion.jpeg",
+    desc:"Classic grey rug with a traditional medallion border design. Neutral tones that work with any interior.",
+    specs:{ "Style":"Traditional medallion", "Color":"Grey & cream", "Material":"Woven pile", "Stock":"Available" } },
+  { id:8, name:"Blue & Brown Abstract Rug", category:"Rugs", price:55000, stock:"good",
+    img:"images/rug-blue-abstract.jpeg",
+    desc:"Modern abstract rug with blue, brown and white tones. Bold pattern that anchors a living room or bedroom.",
+    specs:{ "Style":"Abstract modern", "Color":"Blue, brown, white", "Material":"Woven pile", "Stock":"Available" } },
+  { id:9, name:"Beige Geometric Rug", category:"Rugs", price:55000, stock:"good",
+    img:"images/rug-beige-geometric.jpeg",
+    desc:"Beige rug with a modern geometric grid pattern in white and navy. Versatile and easy to match.",
+    specs:{ "Style":"Geometric modern", "Color":"Beige, white, navy", "Material":"Woven pile", "Stock":"Available" } },
+  { id:10, name:"Brown Abstract Rug", category:"Rugs", price:50000, stock:"good",
+    img:"images/rug-brown-abstract.jpeg",
+    desc:"Warm brown and cream abstract rug with a textured look. Adds warmth to any room.",
+    specs:{ "Style":"Abstract", "Color":"Brown & cream", "Material":"Woven pile", "Stock":"Available" } },
+  { id:11, name:"Red Abstract Rug", category:"Rugs", price:55000, stock:"good",
+    img:"images/rug-red-abstract.jpeg",
+    desc:"Rich red and brown abstract rug. Bold color that works well in a sitting room or bedroom.",
+    specs:{ "Style":"Abstract", "Color":"Red, brown, cream", "Material":"Woven pile", "Stock":"Available" } },
+  { id:12, name:"Grey Stripe Rug", category:"Rugs", price:50000, stock:"good",
+    img:"images/rug-grey-stripe.jpeg",
+    desc:"Subtle grey rug with a soft texture and light stripe pattern. Understated and versatile.",
+    specs:{ "Style":"Minimal stripe", "Color":"Grey tones", "Material":"Woven pile", "Stock":"Available" } },
+  { id:13, name:"Multicolor Stripe Rug", category:"Rugs", price:58000, stock:"good",
+    img:"images/rug-multicolor.jpeg",
+    desc:"Vibrant multicolor rug with horizontal stripe pattern in terracotta, teal, gold and cream. Great for adding color to a neutral room.",
+    specs:{ "Style":"Colorful stripe", "Color":"Multi — terracotta, teal, gold", "Material":"Woven pile", "Stock":"Available" } },
+  { id:14, name:"Red Floral Traditional Rug", category:"Rugs", price:75000, stock:"good",
+    img:"images/rug-red-floral.jpeg",
+    desc:"Classic red rug with an ornate floral medallion pattern. Traditional style that adds elegance to any sitting room.",
+    specs:{ "Style":"Traditional floral", "Color":"Red & cream", "Material":"Woven pile", "Stock":"Available" } },
+  { id:15, name:"Navy Royal Rug", category:"Rugs", price:78000, stock:"good",
+    img:"images/rug-navy-royal.jpeg",
+    desc:"Deep navy blue rug with a gold and cream royal floral pattern. Luxurious look for a formal living room.",
+    specs:{ "Style":"Royal traditional", "Color":"Navy, gold, cream", "Material":"Woven pile", "Stock":"Available" } },
+  { id:16, name:"Blue & Gold Abstract Rug", category:"Rugs", price:62000, stock:"good",
+    img:"images/rug-blue-gold.jpeg",
+    desc:"Soft pastel rug with watercolor-style blue and gold abstract brushstrokes. Light and modern.",
+    specs:{ "Style":"Watercolor abstract", "Color":"Blue, gold, cream", "Material":"Woven pile", "Stock":"Available" } },
+
+  /* ── Wall Art ── */
+  { id:17, name:"Tree & Deer Landscape Painting", category:"Wall Art", price:85000, stock:"good",
+    img:"images/art-tree-deer.jpeg",
+    desc:"Textured canvas painting of a lone tree with deer under a blue sky. Warm earth tones. Framed and ready to hang.",
+    specs:{ "Type":"Canvas painting", "Style":"Landscape / nature", "Frame":"Black frame included", "Stock":"Available" } },
+  { id:18, name:"Gold Sunburst Painting", category:"Wall Art", price:90000, stock:"good",
+    img:"images/art-gold-sunburst.jpeg",
+    desc:"Bold textured sunburst painting in gold and brown. Adds warmth and drama to any wall. Framed.",
+    specs:{ "Type":"Textured canvas", "Style":"Abstract modern", "Color":"Gold & brown", "Stock":"Available" } },
+  { id:19, name:"Mountains Ink Painting", category:"Wall Art", price:95000, stock:"good",
+    img:"images/art-mountains-ink.jpeg",
+    desc:"Elegant Chinese-style ink painting of misty mountains with gold accents. Framed in black.",
+    specs:{ "Type":"Canvas painting", "Style":"Chinese ink art", "Frame":"Black frame", "Stock":"Available" } },
+  { id:20, name:"Black & Gold Abstract Painting", category:"Wall Art", price:80000, stock:"good",
+    img:"images/art-black-gold.jpeg",
+    desc:"Dramatic abstract painting with black and gold vertical strokes on a grey background. Modern and bold.",
+    specs:{ "Type":"Canvas painting", "Style":"Abstract modern", "Color":"Black, gold, grey", "Stock":"Available" } },
+  { id:21, name:"Mountains Triptych (3 panels)", category:"Wall Art", price:120000, stock:"good",
+    img:"images/art-mountains-triptych.jpeg",
+    desc:"3-panel canvas set showing blue and white mountain ranges. Sold as a set. Striking on a large wall.",
+    specs:{ "Type":"3-panel canvas set", "Style":"Modern landscape", "Color":"Blue, white, gold", "Stock":"Available" } },
+  { id:22, name:"Blue Abstract Large Painting", category:"Wall Art", price:110000, stock:"good",
+    img:"images/art-blue-abstract.jpeg",
+    desc:"Large abstract painting in blues, blacks and whites. Textured surface, gold frame. Makes a statement.",
+    specs:{ "Type":"Canvas painting", "Style":"Abstract", "Frame":"Gold frame", "Stock":"Available" } },
+  { id:23, name:"African Woman Portrait", category:"Wall Art", price:100000, stock:"good",
+    img:"images/art-african-woman.jpeg",
+    desc:"Striking portrait of an African woman in black and gold. Bold and elegant. Unframed canvas.",
+    specs:{ "Type":"Canvas print", "Style":"Portrait / figurative", "Color":"Black & gold", "Stock":"Available" } },
+  { id:24, name:"Waterfall Landscape Painting", category:"Wall Art", price:95000, stock:"good",
+    img:"images/art-waterfall.jpeg",
+    desc:"Detailed landscape painting of a waterfall with lush green trees and blue water. Framed.",
+    specs:{ "Type":"Canvas painting", "Style":"Nature / landscape", "Frame":"Black frame", "Stock":"Available" } },
+
+  /* ── Bed & Bath ── */
+  { id:25, name:"Luxury Bed Runner — Black & Cream", category:"Bed & Bath", price:35000, stock:"good",
+    img:"images/bed-runner-black.jpeg",
+    desc:"Hotel-style bed runner in black and cream. Comes with matching cushion covers. Instantly upgrades any bedroom.",
+    specs:{ "Includes":"Runner + 2 cushion covers", "Color":"Black & cream", "Material":"Fabric blend", "Stock":"Available" } },
+  { id:26, name:"Bed Runner Set — Navy Blue", category:"Bed & Bath", price:32000, stock:"good",
+    img:"images/bed-runner-blue.jpeg",
+    desc:"Navy blue bed runner with embroidered pattern, includes 2 matching cushion covers. Clean and elegant.",
+    specs:{ "Includes":"Runner + 2 cushion covers", "Color":"Navy blue & white", "Material":"Fabric blend", "Stock":"Available" } },
+  { id:27, name:"Egyptian Cotton Towel Set — Yellow", category:"Bed & Bath", price:28000, stock:"good",
+    img:"images/towel-set-yellow.jpeg",
+    desc:"High-quality Egyptian cotton towel set in bright yellow. Includes bath towel, hand towel and face towel.",
+    specs:{ "Brand":"Nella", "Color":"Yellow", "Material":"Egyptian cotton", "Stock":"Available" } },
+  { id:28, name:"White Cotton Bathrobe", category:"Bed & Bath", price:45000, stock:"good",
+    img:"images/bathrobe-white.jpeg",
+    desc:"Soft and absorbent white cotton bathrobe. Hotel quality. One size fits most.",
+    specs:{ "Color":"White", "Material":"Cotton terry", "Size":"One size", "Stock":"Available" } },
+  { id:29, name:"Quilted Mattress Topper", category:"Bed & Bath", price:65000, stock:"good",
+    img:"images/mattress-topper.jpeg",
+    desc:"Thick quilted mattress topper that adds cushioning and protects your mattress. Elastic corners for a secure fit.",
+    specs:{ "Style":"Quilted", "Color":"White", "Fit":"Elastic corner straps", "Stock":"Available" } },
+];
+
+const STOCK_LABEL = { good:"In stock", low:"Only a few left", made:"Made to order" };
+const STOCK_CLASS = { good:"", low:"low", made:"low" };
+
+let cart = [];
+let activeProduct = null;
+let activeQty = 1;
+let activeCategory = "All";
+let selectedPay = null;
+let selectedDelivery = "delivery";
+
+function fmt(n){ return "RWF " + n.toLocaleString("en-US"); }
+function mp(n){ return Math.round(n * MARKUP / 1000) * 1000; } // marked-up price, rounded to nearest 1000
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ---------- PAGE NAV ---------- */
+function goToPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.page-link').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
+  window.scrollTo({top:0, behavior:'instant'});
+}
+document.querySelectorAll('.page-link').forEach(btn=>{
+  btn.addEventListener('click', ()=> goToPage(btn.dataset.page));
+});
+
+/* ---------- RENDER CATALOG ---------- */
+function renderPills(){
+  const cats = ["All", ...new Set(PRODUCTS.map(p=>p.category))];
+  const row = document.getElementById('pillRow');
+  row.innerHTML = cats.map(c=>`<button class="pill ${c===activeCategory?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  row.querySelectorAll('.pill').forEach(p=>{
+    p.addEventListener('click', ()=>{ activeCategory = p.dataset.cat; renderPills(); renderGrid(); });
+  });
+}
+
+function renderGrid(){
+  const grid = document.getElementById('productGrid');
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const items = PRODUCTS.filter(p=>{
+    const matchCat = activeCategory === "All" || p.category === activeCategory;
+    const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if(items.length === 0){
+    grid.innerHTML = `<p style="grid-column:1/-1; opacity:0.55; padding:30px 0; text-align:center;">No pieces match that search yet.</p>`;
+    return;
+  }
+  grid.innerHTML = items.map(p=>`
+    <div class="card" data-id="${p.id}">
+      <div class="card-img" style="background:var(--linen-deep);">
+        <span class="stock-tag ${STOCK_CLASS[p.stock]}">${STOCK_LABEL[p.stock]}</span>
+        <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease;">
+      </div>
+      <div class="card-body">
+        <p class="product-name">${p.name}</p>
+        <p class="product-meta">${p.category}</p>
+        <div class="card-foot">
+          <span class="price">${fmt(mp(p.price))}</span>
+          <button class="add-btn" data-quickadd="${p.id}" aria-label="Add ${p.name} to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      if(e.target.closest('.add-btn')) return;
+      openProduct(parseInt(card.dataset.id));
+    });
+  });
+  grid.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      addToCart(parseInt(btn.dataset.quickadd), 1);
+      showToast("Added to your order");
+    });
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', renderGrid);
+
+/* ---------- PRODUCT DETAIL + ZOOM ---------- */
+function openProduct(id){
+  activeProduct = PRODUCTS.find(p=>p.id===id);
+  activeQty = 1;
+  const p = activeProduct;
+  document.getElementById('pdName').textContent = p.name;
+  document.getElementById('pdPrice').innerHTML = fmt(mp(p.price)) + ` <small>· ${p.category}</small>`;
+  document.getElementById('pdDesc').textContent = p.desc;
+  document.getElementById('qtyVal').textContent = 1;
+  const stockEl = document.getElementById('pdStock');
+  stockEl.textContent = STOCK_LABEL[p.stock];
+  stockEl.className = "pd-eyebrow " + STOCK_CLASS[p.stock];
+
+  document.getElementById('pdSpecs').innerHTML = Object.entries(p.specs).map(([k,v])=>`
+    <div><div class="spec-label">${k}</div><div class="spec-value">${v}</div></div>
+  `).join('');
+
+  document.getElementById('zoomStage').innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;">`;
+  document.getElementById('thumbRow').innerHTML = [1,2,3].map((n,i)=>`
+    <div class="thumb ${i===0?'active':''}" data-idx="${i}"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:3px;"></div>
+  `).join('');
+  document.getElementById('thumbRow').querySelectorAll('.thumb').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  resetZoom();
+  document.getElementById('productOverlay').classList.add('open');
+}
+
+function closeProduct(){
+  document.getElementById('productOverlay').classList.remove('open');
+  resetZoom();
+}
+
+function changeQty(delta){
+  activeQty = Math.max(1, activeQty + delta);
+  document.getElementById('qtyVal').textContent = activeQty;
+}
+
+function addToCartFromDetail(){
+  addToCart(activeProduct.id, activeQty);
+  showToast(`Added ${activeQty} × ${activeProduct.name}`);
+  closeProduct();
+}
+
+/* zoom */
+let zoomLevel = 1;
+let zoomLocked = false;
+
+function resetZoom(){
+  zoomLevel = 1; zoomLocked = false;
+  const stage = document.getElementById('zoomStage');
+  stage.style.transform = 'scale(1)';
+  document.getElementById('zoomWrap').classList.remove('zoomed');
+  document.getElementById('zoomPct').style.display = 'none';
+  document.getElementById('zoomHint').style.opacity = '1';
+}
+
+const zoomWrap = document.getElementById('zoomWrap');
+const zoomStage = document.getElementById('zoomStage');
+const zoomPct = document.getElementById('zoomPct');
+const zoomHint = document.getElementById('zoomHint');
+
+zoomWrap.addEventListener('mousemove', (e)=>{
+  if(window.matchMedia('(pointer: coarse)').matches) return;
+  if(!zoomLocked) return;
+  const rect = zoomWrap.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  zoomStage.style.transformOrigin = `${x}% ${y}%`;
+});
+
+zoomWrap.addEventListener('click', (e)=>{
+  if(window.matchMedia('(pointer: coarse)').matches) return;
+  zoomLocked = !zoomLocked;
+  if(zoomLocked){
+    zoomLevel = 2.4;
+    zoomStage.style.transform = `scale(${zoomLevel})`;
+    zoomWrap.classList.add('zoomed');
+    zoomPct.style.display = 'block';
+    zoomPct.textContent = Math.round(zoomLevel*100) + '%';
+    zoomHint.style.opacity = '0';
+  } else {
+    resetZoom();
+  }
+});
+
+let pinchStartDist = null;
+let pinchStartZoom = 1;
+function dist(t1,t2){ return Math.hypot(t1.clientX-t2.clientX, t1.clientY-t2.clientY); }
+
+zoomWrap.addEventListener('touchstart', (e)=>{
+  if(e.touches.length === 2){
+    pinchStartDist = dist(e.touches[0], e.touches[1]);
+    pinchStartZoom = zoomLevel;
+  }
+}, {passive:true});
+
+zoomWrap.addEventListener('touchmove', (e)=>{
+  if(e.touches.length === 2 && pinchStartDist){
+    e.preventDefault();
+    const newDist = dist(e.touches[0], e.touches[1]);
+    zoomLevel = Math.min(3.5, Math.max(1, pinchStartZoom * (newDist / pinchStartDist)));
+    zoomStage.style.transform = `scale(${zoomLevel})`;
+    zoomPct.style.display = zoomLevel > 1.05 ? 'block' : 'none';
+    zoomPct.textContent = Math.round(zoomLevel*100) + '%';
+    zoomWrap.classList.toggle('zoomed', zoomLevel > 1.05);
+    zoomHint.style.opacity = zoomLevel > 1.05 ? '0' : '1';
+  }
+}, {passive:false});
+
+zoomWrap.addEventListener('touchend', (e)=>{
+  if(e.touches.length < 2) pinchStartDist = null;
+});
+
+let lastTap = 0;
+zoomWrap.addEventListener('touchend', (e)=>{
+  const now = Date.now();
+  if(now - lastTap < 300 && e.touches.length === 0 && !pinchStartDist){
+    zoomLevel = zoomLevel <= 1.05 ? 2.2 : 1;
+    zoomStage.style.transform = `scale(${zoomLevel})`;
+    zoomPct.style.display = zoomLevel > 1.05 ? 'block' : 'none';
+    zoomPct.textContent = Math.round(zoomLevel*100) + '%';
+    zoomWrap.classList.toggle('zoomed', zoomLevel > 1.05);
+    zoomHint.style.opacity = zoomLevel > 1.05 ? '0' : '1';
+  }
+  lastTap = now;
+});
+
+/* ---------- CART ---------- */
+function addToCart(id, qty){
+  const existing = cart.find(c=>c.productId===id);
+  if(existing){ existing.qty += qty; }
+  else { cart.push({ productId:id, qty }); }
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.productId!==id);
+  renderCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,c)=>{
+    const p = PRODUCTS.find(p=>p.id===c.productId);
+    return sum + (p ? mp(p.price)*c.qty : 0);
+  },0);
+}
+
+function renderCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const itemsEl = document.getElementById('cartItems');
+
+  if(cart.length===0){
+    itemsEl.innerHTML = `<div class="cart-empty">Your order is empty.<br>Add a piece from the shop to get started.</div>`;
+  } else {
+    itemsEl.innerHTML = cart.map(c=>{
+      const p = PRODUCTS.find(p=>p.id===c.productId);
+      return `
+      <div class="cart-row">
+        <div class="cart-thumb"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"></div>
+        <div class="cart-row-info">
+          <p class="cart-row-name">${p.name}</p>
+          <p class="cart-row-price">${fmt(mp(p.price))} × ${c.qty}</p>
+          <div class="cart-row-actions">
+            <button class="cart-remove" data-remove="${p.id}">Remove</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    itemsEl.querySelectorAll('[data-remove]').forEach(btn=>{
+      btn.addEventListener('click', ()=> removeFromCart(parseInt(btn.dataset.remove)));
+    });
+  }
+  document.getElementById('cartTotal').textContent = fmt(cartTotal());
+  document.getElementById('checkoutBtn').disabled = cart.length===0;
+}
+
+document.getElementById('cartBtn').addEventListener('click', ()=>{
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('scrim').classList.add('open');
+});
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('scrim').classList.remove('open');
+}
+
+function goToCheckout(){
+  if(cart.length===0) return;
+  closeCart();
+  renderCheckoutSummary();
+  goToPage('checkout');
+}
+
+/* ---------- CHECKOUT ---------- */
+function renderCheckoutSummary(){
+  const el = document.getElementById('checkoutSummary');
+  el.innerHTML = cart.map(c=>{
+    const p = PRODUCTS.find(p=>p.id===c.productId);
+    return `<div class="checkout-summary-row"><span>${p.name} × ${c.qty}</span><span>${fmt(mp(p.price)*c.qty)}</span></div>`;
+  }).join('');
+  document.getElementById('checkoutTotal').textContent = fmt(cartTotal());
+
+  /* pre-fill WhatsApp message with order details */
+  const lines = cart.map(c=>{
+    const p = PRODUCTS.find(p=>p.id===c.productId);
+    return `• ${p.name} × ${c.qty} — ${fmt(mp(p.price)*c.qty)}`;
+  });
+  const msg = encodeURIComponent(`Hi! I'd like to order:\n${lines.join('\n')}\nTotal: ${fmt(cartTotal())}`);
+  document.getElementById('waLink').href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+}
+
+document.querySelectorAll('.delivery-opt').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.delivery-opt').forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    selectedDelivery = opt.dataset.delivery;
+  });
+});
+
+document.querySelectorAll('.pay-opt').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.pay-opt').forEach(o=>{ o.classList.remove('selected'); });
+    document.querySelectorAll('.pay-detail').forEach(d=> d.classList.remove('show'));
+    opt.classList.add('selected');
+    selectedPay = opt.dataset.pay;
+    const map = { momo:'momoDetail', call:'callDetail', whatsapp:'waDetail' };
+    document.getElementById(map[selectedPay]).classList.add('show');
+  });
+});
+
+function copyCode(){
+  navigator.clipboard.writeText(MOMO_CODE).catch(()=>{});
+  showToast("Code copied — paste it in your phone's dial pad");
+}
+
+function callNow(){
+  window.location.href = "tel:+" + WHATSAPP;
+}
+
+function placeOrder(){
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  if(cart.length===0){ showToast("Add something to your order first"); return; }
+  if(!name || !phone){ showToast("Please add your name and phone number"); return; }
+  if(!selectedPay){ showToast("Choose how you'd like to pay"); return; }
+
+  document.querySelector('.checkout-wrap > .btn').style.display = 'none';
+  document.getElementById('confirmBanner').classList.add('show');
+  cart = [];
+  renderCart();
+}
+
+/* ---------- ADMIN PANEL ---------- */
+let pendingImages = [];
+
+document.getElementById('uploadZone').addEventListener('click', (e)=>{
+  if(e.target.id !== 'fileInput') document.getElementById('fileInput').click();
+});
+
+document.getElementById('fileInput').addEventListener('change', (e)=>{
+  const files = Array.from(e.target.files);
+  pendingImages = files;
+  const row = document.getElementById('previewRow');
+  if(files.length===0){
+    row.innerHTML = '';
+    document.getElementById('uploadEmpty').style.display = 'block';
+    return;
+  }
+  document.getElementById('uploadEmpty').style.display = 'none';
+  row.innerHTML = files.map(f=>{
+    const url = URL.createObjectURL(f);
+    return `<div class="preview-thumb"><img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;"></div>`;
+  }).join('');
+});
+
+let adminAdded = [];
+
+function addProduct(){
+  const name = document.getElementById('prodName').value.trim();
+  const price = parseInt(document.getElementById('prodPrice').value);
+  const category = document.getElementById('prodCategory').value;
+  const stock = document.getElementById('prodStock').value;
+  const desc = document.getElementById('prodDesc').value.trim();
+
+  if(!name || !price){ showToast("Add a name and a price first"); return; }
+
+  const uploadedImg = pendingImages.length > 0 ? URL.createObjectURL(pendingImages[0]) : 'images/mattress-topper.jpeg';
+  const newProduct = {
+    id: Date.now(),
+    name, price, category, stock,
+    img: uploadedImg,
+    desc: desc || "Description coming soon.",
+    specs: { "Dimensions":"To be added", "Material":"To be added", "Lead time":"Ready to ship", "Warranty":"1 year" }
+  };
+  PRODUCTS.unshift(newProduct);
+  adminAdded.unshift(newProduct);
+
+  document.getElementById('prodName').value='';
+  document.getElementById('prodPrice').value='';
+  document.getElementById('prodDesc').value='';
+  document.getElementById('previewRow').innerHTML='';
+  document.getElementById('uploadEmpty').style.display='block';
+  document.getElementById('fileInput').value = '';
+
+  renderPills();
+  renderGrid();
+  renderAdminList();
+  showToast("Added to the shop ✓");
+}
+
+function renderAdminList(){
+  const el = document.getElementById('adminList');
+  if(adminAdded.length===0){
+    el.innerHTML = `<p style="opacity:0.5; font-size:13px;">Nothing added yet this session.</p>`;
+    return;
+  }
+  el.innerHTML = adminAdded.map(p=>`
+    <div class="admin-row">
+      <div class="admin-row-thumb"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;"></div>
+      <div class="admin-row-info">
+        <b>${p.name}</b>
+        <span>${p.category} · ${fmt(mp(p.price))}</span>
+      </div>
+      <span class="admin-row-status">Live on shop</span>
+    </div>
+  `).join('');
+}
+
+/* ---------- INIT ---------- */
+renderPills();
+renderGrid();
+renderCart();
+renderAdminList();
+</script>
+
+</body>
+</html>
