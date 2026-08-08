@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+<title>Umu — Your Oxygen Pet</title>
+<meta name="description" content="A pet axolotl that needs you off your phone to breathe. Track pickups, screen time, and streaks in a gamified way.">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Umu">
+<meta name="theme-color" content="#0b3b45">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style>
+  :root{
+    --teal-deep:#0b3b45;
+    --teal:#0e7490;
+    --teal-light:#38bdb2;
+    --pink:#f7a8b8;
+    --pink-deep:#e88298;
+    --ink:#152a2e;
+    --paper:#eafaf6;
+    --danger:#e0524a;
+    --good:#38bdb2;
+    --card:#ffffff;
+    --radius:20px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,var(--teal-deep),#052024 120%);
+    color:var(--paper);
+    overscroll-behavior:none;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+  }
+  button{ font:inherit; cursor:pointer; }
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100dvh;
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    position:relative;
+    overflow-x:hidden;
+    transition:background 1.2s ease;
+  }
+
+  /* ===== top bar ===== */
+  .topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .topbar h1{ font-size:17px; margin:0; font-weight:700; letter-spacing:0.02em; }
+  .topbar .streak{
+    display:flex; align-items:center; gap:5px;
+    background:rgba(255,255,255,0.08);
+    padding:6px 11px; border-radius:999px; font-size:13px; font-weight:600;
+  }
+
+  /* ===== tank / stage ===== */
+  .tank{
+    position:relative;
+    height:300px;
+    border-radius:28px;
+    margin:14px 0 10px;
+    overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 0%, rgba(56,189,178,0.35), rgba(5,32,36,0.2) 70%);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:filter 0.8s ease;
+  }
+  .tank.crisis{ filter:saturate(0.55) brightness(0.8); }
+  .vignette{
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 50% 45%, transparent 40%, rgba(180,30,20,0) 70%);
+    transition:background 0.6s ease;
+  }
+  .tank.crisis .vignette{
+    background:radial-gradient(circle at 50% 45%, transparent 20%, rgba(200,40,25,0.45) 85%);
+  }
+
+  .bubble{
+    position:absolute; bottom:-20px;
+    width:8px; height:8px; border-radius:50%;
+    background:rgba(255,255,255,0.45);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0); opacity:0.8; }
+    100%{ transform:translateY(-320px) translateX(var(--drift,10px)); opacity:0; }
+  }
+
+  .pet-wrap{
+    position:absolute; left:50%; top:52%;
+    transform:translate(-50%,-50%);
+    width:150px; height:150px;
+    animation:bob 3.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translate(-50%,-50%) translateY(0) rotate(-2deg); }
+    50%{ transform:translate(-50%,-50%) translateY(-10px) rotate(2deg); }
+  }
+  .tank.crisis .pet-wrap{ animation:shudder 0.5s ease-in-out infinite; }
+  @keyframes shudder{
+    0%,100%{ transform:translate(-50%,-50%) rotate(-4deg) translateY(4px); }
+    50%{ transform:translate(-50%,-50%) rotate(4deg) translateY(8px); }
+  }
+
+  .pet-body{ width:100%; height:100%; }
+  .gill{ transform-origin:center; animation:flutter 1.4s ease-in-out infinite; }
+  .tank.crisis .gill{ animation:flutter-slow 2.6s ease-in-out infinite; opacity:0.55; }
+  @keyframes flutter{ 0%,100%{ transform:scaleY(1) rotate(0deg);} 50%{ transform:scaleY(0.82) rotate(4deg);} }
+  @keyframes flutter-slow{ 0%,100%{ transform:scaleY(1);} 50%{ transform:scaleY(0.95);} }
+
+  .status-line{
+    text-align:center; font-size:14.5px; min-height:20px; margin:2px 0 2px;
+    color:rgba(234,250,246,0.85);
+  }
+
+  /* ===== oxygen meter ===== */
+  .o2wrap{ margin:10px 0 16px; }
+  .o2label{ display:flex; justify-content:space-between; font-size:12.5px; opacity:0.75; margin-bottom:6px; }
+  .o2bar{ height:12px; border-radius:999px; background:rgba(255,255,255,0.1); overflow:hidden; }
+  .o2fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--teal-light),#7ee8dd);
+    transition:width 0.6s ease, background 0.6s ease;
+    width:70%;
+  }
+  .o2fill.low{ background:linear-gradient(90deg,#e0524a,#f39a4a); }
+
+  /* ===== live toggle card ===== */
+  .card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:12px;
+  }
+  .card h2{ font-size:13px; margin:0 0 10px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.65; font-weight:700; }
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .big-stat{ font-size:26px; font-weight:800; line-height:1; }
+  .sub{ font-size:12px; opacity:0.65; margin-top:3px; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  .btn{
+    border:none; border-radius:14px; padding:13px 16px; font-weight:700; font-size:15px;
+    background:var(--teal-light); color:#04262a;
+  }
+  .btn.secondary{ background:rgba(255,255,255,0.1); color:var(--paper); }
+  .btn.full{ width:100%; }
+  .btn:active{ transform:scale(0.98); }
+
+  input[type=number]{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15);
+    background:rgba(0,0,0,0.2); color:var(--paper); font-size:16px; font-weight:600;
+  }
+  label{ font-size:12.5px; opacity:0.75; display:block; margin-bottom:6px; }
+
+  /* ===== history bars ===== */
+  .hist{ display:flex; align-items:flex-end; gap:6px; height:90px; margin-top:6px; }
+  .hist .col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+  .hist .bar{ width:100%; border-radius:6px 6px 3px 3px; background:var(--teal-light); min-height:4px; transition:height 0.5s ease; }
+  .hist .bar.over{ background:var(--danger); }
+  .hist .day{ font-size:10px; opacity:0.55; }
+
+  .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .badge{
+    font-size:12px; background:rgba(56,189,178,0.18); border:1px solid rgba(56,189,178,0.4);
+    padding:6px 10px; border-radius:999px; font-weight:600;
+  }
+
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(3px);
+    display:flex; align-items:flex-end; justify-content:center; z-index:50;
+    opacity:0; pointer-events:none; transition:opacity 0.25s ease;
+  }
+  .modal-backdrop.open{ opacity:1; pointer-events:auto; }
+  .modal{
+    background:#0f3a41; width:100%; max-width:480px; border-radius:24px 24px 0 0;
+    padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+    transform:translateY(30px); transition:transform 0.25s ease;
+    border:1px solid rgba(255,255,255,0.08); border-bottom:none;
+  }
+  .modal-backdrop.open .modal{ transform:translateY(0); }
+  .modal h3{ margin:0 0 4px; font-size:18px; }
+  .modal p.hint{ font-size:13px; opacity:0.7; margin:0 0 16px; line-height:1.4; }
+  .field{ margin-bottom:14px; }
+  .modal-actions{ display:flex; gap:10px; margin-top:6px; }
+
+  .footer-note{ text-align:center; font-size:11.5px; opacity:0.45; margin-top:18px; line-height:1.5; }
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:#0f3a41; border:1px solid rgba(255,255,255,0.12); color:var(--paper);
+    padding:11px 18px; border-radius:999px; font-size:13.5px; font-weight:600;
+    opacity:0; transition:all 0.3s ease; z-index:60; pointer-events:none;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35); max-width:90%; text-align:center;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  a.link{ color:var(--teal-light); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="topbar">
+    <h1>🫧 Umu</h1>
+    <div class="streak" id="streakChip">🔥 0 day streak</div>
+  </div>
+
+  <div class="tank" id="tank">
+    <div class="vignette"></div>
+    <div id="bubbles"></div>
+    <div class="pet-wrap">
+      <svg class="pet-body" id="petSvg" viewBox="0 0 200 200" fill="none">
+        <ellipse cx="100" cy="115" rx="62" ry="58" fill="#f7a8b8"/>
+        <ellipse cx="100" cy="140" rx="46" ry="26" fill="#e88298" opacity="0.55"/>
+        <g id="gillsLeft">
+          <rect class="gill" x="26" y="88" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.1s"/>
+          <rect class="gill" x="22" y="106" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.3s"/>
+          <rect class="gill" x="26" y="124" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.5s"/>
+        </g>
+        <g id="gillsRight">
+          <rect class="gill" x="140" y="88" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.15s"/>
+          <rect class="gill" x="144" y="106" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.35s"/>
+          <rect class="gill" x="140" y="124" width="34" height="8" rx="4" fill="#e96088" style="animation-delay:-0.55s"/>
+        </g>
+        <circle cx="78" cy="100" r="26" fill="#fbc9d3" opacity="0.7"/>
+        <circle cx="122" cy="100" r="26" fill="#fbc9d3" opacity="0.7"/>
+        <circle cx="80" cy="98" r="8" fill="#231e28"/>
+        <circle cx="120" cy="98" r="8" fill="#231e28"/>
+        <circle cx="77.5" cy="95" r="2.6" fill="#fff"/>
+        <circle cx="117.5" cy="95" r="2.6" fill="#fff"/>
+        <path id="mouth" d="M82 130 Q100 122 118 130" stroke="#231e28" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="status-line" id="statusLine">Checking in on Umu…</div>
+
+  <div class="o2wrap">
+    <div class="o2label"><span>Oxygen</span><span id="o2pct">--%</span></div>
+    <div class="o2bar"><div class="o2fill" id="o2fill"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="sub" style="margin-top:0;">Right now</div>
+        <div class="big-stat" id="liveTimer">0:00</div>
+        <div class="sub" id="liveSub">app closed — Umu is resting</div>
+      </div>
+      <button class="btn secondary" id="pickupBtn">I picked up my phone</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Today's real numbers</h2>
+    <div class="grid2" style="margin-bottom:12px;">
+      <div>
+        <div class="sub" style="margin-top:0;">Screen time</div>
+        <div class="big-stat" id="todayMinutes">–</div>
+      </div>
+      <div>
+        <div class="sub" style="margin-top:0;">Pickups (Apple)</div>
+        <div class="big-stat" id="todayPickups">–</div>
+      </div>
+    </div>
+    <button class="btn full" id="logBtn">Log today from Screen Time</button>
+    <p class="sub" style="margin-top:10px; margin-bottom:0;">Settings → Screen Time → See All Activity, then type in the totals here. Takes 10 seconds and keeps Umu honest.</p>
+  </div>
+
+  <div class="card">
+    <h2>This week</h2>
+    <div class="hist" id="hist"></div>
+  </div>
+
+  <div class="card">
+    <h2>Badges</h2>
+    <div class="badges" id="badges"></div>
+  </div>
+
+  <div class="footer-note">
+    Umu can't see your other apps — no phone lets a website do that. The oxygen ring above reacts live to whether <em>this</em> tab is open, and Umu's long-term health comes from the real Screen&nbsp;Time numbers you log each day. All data stays on this device.
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Onboarding / goal modal -->
+<div class="modal-backdrop" id="onboardModal">
+  <div class="modal">
+    <h3>Set Umu's goals</h3>
+    <p class="hint">Umu evolves based on your real Apple Screen Time numbers vs these daily goals. Be honest, be realistic — you can change these anytime.</p>
+    <div class="field">
+      <label>Daily screen time goal (minutes)</label>
+      <input type="number" id="goalMinutes" inputmode="numeric" placeholder="e.g. 90">
+    </div>
+    <div class="field">
+      <label>Daily pickup goal (times)</label>
+      <input type="number" id="goalPickups" inputmode="numeric" placeholder="e.g. 40">
+    </div>
+    <div class="modal-actions">
+      <button class="btn full" id="saveGoals">Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- Daily log modal -->
+<div class="modal-backdrop" id="logModal">
+  <div class="modal">
+    <h3>Today's Screen Time</h3>
+    <p class="hint">From Settings → Screen Time on your iPhone. This is the number that actually moves Umu's evolution.</p>
+    <div class="field">
+      <label>Total screen time today (minutes)</label>
+      <input type="number" id="logMinutes" inputmode="numeric" placeholder="e.g. 132">
+    </div>
+    <div class="field">
+      <label>Total pickups today</label>
+      <input type="number" id="logPickups" inputmode="numeric" placeholder="e.g. 58">
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelLog">Cancel</button>
+      <button class="btn full" id="saveLog">Save & feed Umu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "umu_state_v1";
+  var todayKey = function(){ return new Date().toISOString().slice(0,10); };
+
+  var defaultState = {
+    goalMinutes: null,
+    goalPickups: null,
+    history: {},          // { "2026-08-08": { minutes, pickups, score } }
+    liveOxygen: 70,        // 0-100, driven by live foreground tracking
+    lastLiveUpdate: Date.now(),
+    pickupCount: 0,        // count of "I picked up my phone" launches of THIS app
+    streak: 0,
+    badges: []
+  };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return JSON.parse(JSON.stringify(defaultState));
+      var s = JSON.parse(raw);
+      return Object.assign(JSON.parse(JSON.stringify(defaultState)), s);
+    }catch(e){ return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+  var state = load();
+
+  // ---------- DOM ----------
+  var $ = function(id){ return document.getElementById(id); };
+  var tank = $("tank"), o2fill = $("o2fill"), o2pct = $("o2pct");
+  var statusLine = $("statusLine"), liveTimer = $("liveTimer"), liveSub = $("liveSub");
+  var streakChip = $("streakChip"), mouth = $("mouth");
+  var toastEl = $("toast");
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  // ---------- bubbles ----------
+  function spawnBubbles(n){
+    var wrap = $("bubbles");
+    wrap.innerHTML = "";
+    for(var i=0;i<n;i++){
+      var b = document.createElement("div");
+      b.className = "bubble";
+      var left = 6 + Math.random()*88;
+      var size = 4 + Math.random()*7;
+      var dur = 3.5 + Math.random()*4;
+      var delay = Math.random()*5;
+      var drift = (Math.random()*30-15).toFixed(0)+"px";
+      b.style.left = left+"%";
+      b.style.width = size+"px";
+      b.style.height = size+"px";
+      b.style.animationDuration = dur+"s";
+      b.style.animationDelay = "-"+delay+"s";
+      b.style.setProperty("--drift", drift);
+      wrap.appendChild(b);
+    }
+  }
+
+  // ---------- live oxygen loop ----------
+  // While THIS tab/app is the foreground thing you're looking at, oxygen drains.
+  // The moment you leave/lock/switch away, oxygen recovers. Honest, real, permission-free.
+  var DRAIN_PER_SEC = 100/60;   // full drain (100->0) in ~60s of continuous foreground viewing
+  var RECOVER_PER_SEC = 100/40; // full recovery in ~40s away
+  var liveStart = null;         // timestamp when current foreground session started
+  var tickHandle = null;
+
+  function applyOxygenVisual(){
+    var o2 = Math.max(0, Math.min(100, state.liveOxygen));
+    o2fill.style.width = o2+"%";
+    o2pct.textContent = Math.round(o2)+"%";
+    o2fill.classList.toggle("low", o2 < 35);
+    tank.classList.toggle("crisis", o2 < 35);
+
+    if(o2 < 20){
+      statusLine.textContent = "Umu is gasping. Put the phone down.";
+      mouth.setAttribute("d","M82 132 Q100 142 118 132");
+    } else if(o2 < 45){
+      statusLine.textContent = "Umu's water is getting thin on oxygen…";
+      mouth.setAttribute("d","M84 128 Q100 126 116 128");
+    } else if(document.visibilityState === "visible" && liveStart){
+      statusLine.textContent = "You're looking right now — Umu is holding its breath.";
+      mouth.setAttribute("d","M86 128 L114 128");
+    } else {
+      statusLine.textContent = "Phone's down. Umu is breathing easy.";
+      mouth.setAttribute("d","M82 122 Q100 134 118 122");
+    }
+  }
+
+  function tick(){
+    var now = Date.now();
+    var dt = (now - state.lastLiveUpdate)/1000;
+    dt = Math.min(dt, 5); // clamp huge gaps (tab was fully suspended)
+    var visible = document.visibilityState === "visible";
+
+    if(visible){
+      state.liveOxygen -= DRAIN_PER_SEC*dt;
+      if(!liveStart) liveStart = now;
+      var secs = Math.floor((now - liveStart)/1000);
+      var m = Math.floor(secs/60), s = secs%60;
+      liveTimer.textContent = m+":"+(s<10?"0":"")+s;
+      liveSub.textContent = "Umu is watching you watch your phone";
+    } else {
+      state.liveOxygen += RECOVER_PER_SEC*dt;
+      liveStart = null;
+      liveTimer.textContent = "0:00";
+      liveSub.textContent = "app closed — Umu is resting";
+    }
+    state.liveOxygen = Math.max(0, Math.min(100, state.liveOxygen));
+    state.lastLiveUpdate = now;
+    applyOxygenVisual();
+    save();
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    // resync timestamp so the next tick computes a fresh, correct delta
+    state.lastLiveUpdate = Date.now();
+    if(document.visibilityState === "visible"){
+      state.pickupCount = (state.pickupCount||0) + 1;
+      liveStart = Date.now();
+      save();
+    } else {
+      liveStart = null;
+    }
+  });
+
+  // ---------- daily history / evolution ----------
+  var STAGES = [
+    {min:0,  name:"Egg",        emoji:"🥚"},
+    {min:20, name:"Hatchling",  emoji:"🐣"},
+    {min:40, name:"Guppy",      emoji:"🐟"},
+    {min:60, name:"Axolotl",    emoji:"🫧"},
+    {min:80, name:"Free Diver", emoji:"🌊"}
+  ];
+
+  function scoreForDay(entry){
+    if(!entry || state.goalMinutes==null || state.goalPickups==null) return null;
+    var mScore = entry.minutes<=state.goalMinutes ? 100 : Math.max(0, 100 - (entry.minutes-state.goalMinutes)/state.goalMinutes*100);
+    var pScore = entry.pickups<=state.goalPickups ? 100 : Math.max(0, 100 - (entry.pickups-state.goalPickups)/state.goalPickups*100);
+    return Math.round((mScore*0.65 + pScore*0.35));
+  }
+
+  function rollingAvg(days){
+    var d = new Date();
+    var total=0, count=0;
+    for(var i=0;i<days;i++){
+      var key = new Date(d.getFullYear(), d.getMonth(), d.getDate()-i).toISOString().slice(0,10);
+      var e = state.history[key];
+      if(e && e.score!=null){ total += e.score; count++; }
+    }
+    return count ? total/count : null;
+  }
+
+  function stageFor(score){
+    if(score==null) return STAGES[0];
+    var found = STAGES[0];
+    STAGES.forEach(function(s){ if(score>=s.min) found = s; });
+    return found;
+  }
+
+  function computeStreak(){
+    var d = new Date();
+    var streak = 0;
+    for(var i=0;i<365;i++){
+      var key = new Date(d.getFullYear(), d.getMonth(), d.getDate()-i).toISOString().slice(0,10);
+      var e = state.history[key];
+      if(e && e.score!=null && e.score>=70){ streak++; } else { break; }
+    }
+    return streak;
+  }
+
+  function renderHistory(){
+    var histEl = $("hist");
+    histEl.innerHTML = "";
+    var maxMin = 1;
+    var days = [];
+    var d = new Date();
+    for(var i=6;i>=0;i--){
+      var dt = new Date(d.getFullYear(), d.getMonth(), d.getDate()-i);
+      var key = dt.toISOString().slice(0,10);
+      var e = state.history[key];
+      days.push({key:key, label:dt.toLocaleDateString(undefined,{weekday:"narrow"}), entry:e});
+      if(e) maxMin = Math.max(maxMin, e.minutes);
+    }
+    days.forEach(function(day){
+      var col = document.createElement("div");
+      col.className = "col";
+      var bar = document.createElement("div");
+      bar.className = "bar";
+      var h = day.entry ? Math.max(4, (day.entry.minutes/maxMin)*74) : 3;
+      bar.style.height = h+"px";
+      if(day.entry && state.goalMinutes!=null && day.entry.minutes > state.goalMinutes) bar.classList.add("over");
+      var lbl = document.createElement("div");
+      lbl.className = "day";
+      lbl.textContent = day.label;
+      col.appendChild(bar); col.appendChild(lbl);
+      histEl.appendChild(col);
+    });
+  }
+
+  function renderBadges(){
+    var el = $("badges");
+    el.innerHTML = "";
+    if(!state.badges.length){
+      el.innerHTML = '<span class="sub" style="margin:0;">Log a few days to start earning badges.</span>';
+      return;
+    }
+    state.badges.slice().reverse().slice(0,8).forEach(function(b){
+      var s = document.createElement("span");
+      s.className = "badge";
+      s.textContent = b;
+      el.appendChild(s);
+    });
+  }
+
+  function maybeAwardBadges(entry, streak){
+    var awarded = [];
+    if(streak===3) awarded.push("🔥 3-day streak");
+    if(streak===7) awarded.push("🔥 7-day streak");
+    if(streak===30) awarded.push("🏆 30-day streak");
+    var allEntries = Object.values(state.history);
+    var best = Math.min.apply(null, allEntries.map(function(e){return e.minutes;}));
+    if(entry.minutes===best && allEntries.length>1) awarded.push("✨ Best day yet");
+    if(state.goalMinutes!=null && entry.minutes <= state.goalMinutes) awarded.push("✅ Under goal");
+    awarded.forEach(function(a){
+      if(state.badges.indexOf(a+"·"+todayKey())===-1) state.badges.push(a+"·"+todayKey());
+    });
+  }
+
+  function refreshDailyUI(){
+    var e = state.history[todayKey()];
+    $("todayMinutes").textContent = e ? e.minutes+"m" : "–";
+    $("todayPickups").textContent = e ? e.pickups : "–";
+    state.streak = computeStreak();
+    streakChip.textContent = "🔥 "+state.streak+" day streak";
+    var avg = rollingAvg(7);
+    var stage = stageFor(avg);
+    document.title = stage.emoji+" Umu — "+stage.name;
+    renderHistory();
+    renderBadges();
+  }
+
+  // ---------- modals ----------
+  function openModal(el){ el.classList.add("open"); }
+  function closeModal(el){ el.classList.remove("open"); }
+
+  if(state.goalMinutes==null || state.goalPickups==null){
+    openModal($("onboardModal"));
+  }
+
+  $("saveGoals").addEventListener("click", function(){
+    var gm = parseInt($("goalMinutes").value,10);
+    var gp = parseInt($("goalPickups").value,10);
+    if(!gm || !gp || gm<=0 || gp<=0){ toast("Enter both goals to continue"); return; }
+    state.goalMinutes = gm; state.goalPickups = gp;
+    save();
+    closeModal($("onboardModal"));
+    refreshDailyUI();
+    toast("Goals set. Umu is counting on you.");
+  });
+
+  $("logBtn").addEventListener("click", function(){
+    var e = state.history[todayKey()];
+    if(e){ $("logMinutes").value = e.minutes; $("logPickups").value = e.pickups; }
+    openModal($("logModal"));
+  });
+  $("cancelLog").addEventListener("click", function(){ closeModal($("logModal")); });
+
+  $("saveLog").addEventListener("click", function(){
+    var m = parseInt($("logMinutes").value,10);
+    var p = parseInt($("logPickups").value,10);
+    if(isNaN(m) || isNaN(p) || m<0 || p<0){ toast("Enter today's numbers first"); return; }
+    var entry = { minutes:m, pickups:p };
+    entry.score = scoreForDay(entry);
+    state.history[todayKey()] = entry;
+    var streak = computeStreak();
+    maybeAwardBadges(entry, streak);
+    save();
+    closeModal($("logModal"));
+    refreshDailyUI();
+    var avg = rollingAvg(7);
+    var stage = stageFor(avg);
+    toast("Logged. Umu is "+stage.name+" today "+stage.emoji);
+  });
+
+  $("pickupBtn").addEventListener("click", function(){
+    toast("Noted — try to make this one quick 👀");
+  });
+
+  // ---------- boot ----------
+  spawnBubbles(14);
+  applyOxygenVisual();
+  refreshDailyUI();
+  state.lastLiveUpdate = Date.now();
+  tickHandle = setInterval(tick, 1000);
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
