@@ -59,6 +59,12 @@
     background:rgba(255,255,255,0.08);
     padding:6px 11px; border-radius:999px; font-size:13px; font-weight:600;
   }
+  .icon-btn{
+    width:32px; height:32px; border-radius:50%; border:none;
+    background:rgba(255,255,255,0.08); color:var(--paper); font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:active{ transform:scale(0.94); }
 
   /* ===== tank / stage ===== */
   .tank{
@@ -209,7 +215,10 @@
 
   <div class="topbar">
     <h1>🫧 Umu</h1>
-    <div class="streak" id="streakChip">🔥 0 day streak</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="streak" id="streakChip">🔥 0 day streak</div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Edit goals">⚙️</button>
+    </div>
   </div>
 
   <div class="tank" id="tank">
@@ -254,7 +263,10 @@
         <div class="big-stat" id="liveTimer">0:00</div>
         <div class="sub" id="liveSub">app closed — Umu is resting</div>
       </div>
-      <button class="btn secondary" id="pickupBtn">I picked up my phone</button>
+      <div style="text-align:right;">
+        <div class="big-stat" id="opensToday">0</div>
+        <div class="sub" style="margin-top:0;">check-ins today</div>
+      </div>
     </div>
   </div>
 
@@ -294,8 +306,8 @@
 <!-- Onboarding / goal modal -->
 <div class="modal-backdrop" id="onboardModal">
   <div class="modal">
-    <h3>Set Umu's goals</h3>
-    <p class="hint">Umu evolves based on your real Apple Screen Time numbers vs these daily goals. Be honest, be realistic — you can change these anytime.</p>
+    <h3 id="goalsTitle">Set Umu's goals</h3>
+    <p class="hint">Umu evolves based on your real Apple Screen Time numbers vs these daily goals. Be honest, be realistic — you can change these anytime from the ⚙️ in the top right.</p>
     <div class="field">
       <label>Daily screen time goal (minutes)</label>
       <input type="number" id="goalMinutes" inputmode="numeric" placeholder="e.g. 90">
@@ -305,6 +317,7 @@
       <input type="number" id="goalPickups" inputmode="numeric" placeholder="e.g. 40">
     </div>
     <div class="modal-actions">
+      <button class="btn secondary" id="cancelGoals" style="display:none;">Cancel</button>
       <button class="btn full" id="saveGoals">Start</button>
     </div>
   </div>
@@ -343,7 +356,7 @@
     history: {},          // { "2026-08-08": { minutes, pickups, score } }
     liveOxygen: 70,        // 0-100, driven by live foreground tracking
     lastLiveUpdate: Date.now(),
-    pickupCount: 0,        // count of "I picked up my phone" launches of THIS app
+    dailyOpens: {},        // { "2026-08-08": N } — times Umu was opened/checked-in today
     streak: 0,
     badges: []
   };
@@ -451,15 +464,22 @@
     save();
   }
 
+  function logOpen(){
+    var k = todayKey();
+    state.dailyOpens[k] = (state.dailyOpens[k]||0) + 1;
+    $("opensToday").textContent = state.dailyOpens[k];
+    save();
+  }
+
   document.addEventListener("visibilitychange", function(){
     // resync timestamp so the next tick computes a fresh, correct delta
     state.lastLiveUpdate = Date.now();
     if(document.visibilityState === "visible"){
-      state.pickupCount = (state.pickupCount||0) + 1;
+      logOpen();
       liveStart = Date.now();
-      save();
     } else {
       liveStart = null;
+      save();
     }
   });
 
@@ -572,6 +592,7 @@
     $("todayPickups").textContent = e ? e.pickups : "–";
     state.streak = computeStreak();
     streakChip.textContent = "🔥 "+state.streak+" day streak";
+    $("opensToday").textContent = state.dailyOpens[todayKey()] || 0;
     var avg = rollingAvg(7);
     var stage = stageFor(avg);
     document.title = stage.emoji+" Umu — "+stage.name;
@@ -583,19 +604,38 @@
   function openModal(el){ el.classList.add("open"); }
   function closeModal(el){ el.classList.remove("open"); }
 
-  if(state.goalMinutes==null || state.goalPickups==null){
+  var isFirstRun = state.goalMinutes==null || state.goalPickups==null;
+  if(isFirstRun){
     openModal($("onboardModal"));
   }
+
+  function openGoalsModal(editing){
+    $("goalsTitle").textContent = editing ? "Edit Umu's goals" : "Set Umu's goals";
+    $("saveGoals").textContent = editing ? "Save" : "Start";
+    $("cancelGoals").style.display = editing ? "" : "none";
+    if(editing){
+      $("goalMinutes").value = state.goalMinutes;
+      $("goalPickups").value = state.goalPickups;
+    }
+    openModal($("onboardModal"));
+  }
+
+  $("settingsBtn").addEventListener("click", function(){ openGoalsModal(true); });
+  $("cancelGoals").addEventListener("click", function(){ closeModal($("onboardModal")); });
 
   $("saveGoals").addEventListener("click", function(){
     var gm = parseInt($("goalMinutes").value,10);
     var gp = parseInt($("goalPickups").value,10);
     if(!gm || !gp || gm<=0 || gp<=0){ toast("Enter both goals to continue"); return; }
     state.goalMinutes = gm; state.goalPickups = gp;
+    // goals changed — recompute scores for existing history so evolution/streak stay honest
+    Object.keys(state.history).forEach(function(k){
+      state.history[k].score = scoreForDay(state.history[k]);
+    });
     save();
     closeModal($("onboardModal"));
     refreshDailyUI();
-    toast("Goals set. Umu is counting on you.");
+    toast("Goals saved. Umu is counting on you.");
   });
 
   $("logBtn").addEventListener("click", function(){
@@ -622,12 +662,10 @@
     toast("Logged. Umu is "+stage.name+" today "+stage.emoji);
   });
 
-  $("pickupBtn").addEventListener("click", function(){
-    toast("Noted — try to make this one quick 👀");
-  });
-
   // ---------- boot ----------
   spawnBubbles(14);
+  logOpen();
+  liveStart = Date.now();
   applyOxygenVisual();
   refreshDailyUI();
   state.lastLiveUpdate = Date.now();
