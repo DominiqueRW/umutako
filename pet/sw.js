@@ -1,4 +1,4 @@
-const CACHE = "umu-cache-v1";
+const CACHE = "umu-cache-v2";
 const ASSETS = [
   "./",
   "./index.html",
